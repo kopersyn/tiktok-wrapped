@@ -5,8 +5,8 @@ sources at the end and are tested with synthetic files in the same format. Check
 
 ## The file
 
-Requested in the app under Profile → ☰ → Settings and privacy → Account → Download your data. It can take a few days,
-stays available for up to 4 days, and may lack the last 24 to 48 hours. It is a ZIP in one of two formats:
+Requested in the app under Profile → ☰ → Settings and privacy → Account → Download your data. It's usually ready in a few minutes,
+though TikTok says it can take a few days. It stays available for up to 4 days, and may lack the last 24 to 48 hours. It is a ZIP in one of two formats:
 
 - **JSON**: one file, `user_data_tiktok.json` (older exports: `user_data.json`).
 - **TXT**: a folder of files such as `Your Activity/Watch History.txt`, with `Label: value` lines. File names and labels are

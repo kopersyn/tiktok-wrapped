@@ -30,13 +30,13 @@ const STEPS: [title: string, text: string, screen: ReactNode][] = [
   ['Select Download your data', 'TikTok opens a page for requesting a file.', <Menu target="Download your data" at={2} />],
   ['Select all data', 'Tick every category. Anything you leave out can’t be in your Wrapped.', <><Bar x={22} y={14} w={46} /><Tap>{[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={10} y={33 + i * 22} width={14} height={14} rx={4} fill={lit} /><path d={`M13.5 ${40.5 + i * 22}l2.6 2.8 4.6-5.6`} fill="none" stroke={ink} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></g>)}</Tap>{[38, 46, 30, 42, 34].map((w, i) => <Bar key={i} x={31} y={37.5 + i * 22} w={w} />)}</>],
   ['Choose JSON', 'Under file format, pick JSON and not TXT.', <><Bar x={22} y={14} w={46} /><rect x={8} y={44} width={74} height={30} rx={8} fill={dim} /><Label x={18} y={62.5} size={10} fill="#fff">TXT</Label><circle cx={69} cy={59} r={5} fill="none" stroke="#fff" strokeWidth={1.6} /><Tap><rect x={8} y={82} width={74} height={30} rx={8} fill={lit} /><Label x={18} y={100.5} size={10}>JSON</Label><circle cx={69} cy={97} r={5} fill="none" stroke={ink} strokeWidth={1.6} /><circle cx={69} cy={97} r={2.6} fill={ink} /></Tap></>],
-  ['Tap Request data', 'That’s all for today. TikTok takes it from here.', <><Bar x={22} y={14} w={46} />{[52, 64, 40].map((w, i) => <Bar key={w} x={10} y={36 + i * 13} w={w} />)}<Tap><rect x={8} y={120} width={74} height={24} rx={8} fill={lit} /><Label x={45} y={135} anchor="middle">Request data</Label></Tap></>],
-  ['Wait until it’s ready', 'TikTok prepares the file. This can take several days.', <><circle cx={45} cy={72} r={27} fill="none" stroke={dim} strokeWidth={7} /><Tap><path d="M45 45a27 27 0 1 1-25.7 18.7" fill="none" stroke={lit} strokeWidth={7} strokeLinecap="round" /><path d="M45 58v15l9 6" fill="none" stroke={lit} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></Tap><Label x={45} y={122} anchor="middle" fill="#fff">A few days</Label></>],
+  ['Tap Request data', 'That’s it. TikTok takes it from here.', <><Bar x={22} y={14} w={46} />{[52, 64, 40].map((w, i) => <Bar key={w} x={10} y={36 + i * 13} w={w} />)}<Tap><rect x={8} y={120} width={74} height={24} rx={8} fill={lit} /><Label x={45} y={135} anchor="middle">Request data</Label></Tap></>],
+  ['Wait until it’s ready', 'TikTok prepares the file. This usually takes a few minutes.', <><circle cx={45} cy={72} r={27} fill="none" stroke={dim} strokeWidth={7} /><Tap><path d="M45 45a27 27 0 1 1-25.7 18.7" fill="none" stroke={lit} strokeWidth={7} strokeLinecap="round" /><path d="M45 58v15l9 6" fill="none" stroke={lit} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></Tap><Label x={45} y={122} anchor="middle" fill="#fff">A few minutes</Label></>],
   ['Download the ZIP', 'Go back to Download your data and save the file. Leave it zipped.', <><rect x={24} y={36} width={42} height={54} rx={7} fill={dim} /><Label x={45} y={67} size={13} anchor="middle" fill="#fff">ZIP</Label><Tap><rect x={8} y={110} width={74} height={24} rx={8} fill={lit} /><Label x={45} y={125} anchor="middle">Download</Label></Tap></>],
 ]
 
 const NOTES = [
-  ['It takes a while', 'Preparing the file can take several days. You can close the app in the meantime.'],
+  ['It’s usually quick', 'Most files are ready in a few minutes. TikTok says it can take a few days, so check back later if yours isn’t there yet.'],
   ['Don’t wait too long', 'Once it’s ready, TikTok only offers the download for a limited time, up to 4 days. After that, request it again.'],
   ['The latest days may be missing', 'Activity from the last day or two may not be in the file.'],
 ]
@@ -45,7 +45,7 @@ export function Guide() {
   return (
     <section id="how" className="bg-butter px-5 py-20 sm:px-10 sm:py-28">
       <h2 className="narrow max-w-[14ch] text-5xl sm:text-7xl">How to get your TikTok data</h2>
-      <p className="mt-6 max-w-[52ch] text-lg leading-relaxed">You ask for it in the TikTok app. The first eight steps take a couple of minutes.</p>
+      <p className="mt-6 max-w-[52ch] text-lg leading-relaxed">You ask for it in the TikTok app. It usually takes a few minutes from start to finish.</p>
       <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-5">
         {STEPS.map(([title, text, screen], i) => (
           <li key={title} className="flex items-center gap-5 lg:flex-col lg:items-start">
