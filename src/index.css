@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+/* Bundled with the app. Loading fonts from a font service would tell it who is here. */
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/albert-sans/wght.css';
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-grape: #2b0a5c;
+  --color-violet: #6a1fe0;
+  --color-blue: #2438f0;
+  --color-flare: #ff3366;
+  --color-tang: #ff8a24;
+  --color-butter: #ffe14d;
+  --color-mint: #35e0b4;
+  --color-lilac: #f3ecff;
+  --color-haze: #ddcffa;
+  --font-display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Albert Sans Variable', system-ui, sans-serif;
+  --ease-swift: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@layer base {
+  html { background: var(--color-blue); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--color-grape); overflow-x: hidden; }
+  button, a, input, select, summary { touch-action: manipulation; }
+  button, summary, label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  h1, h2, h3, p { text-wrap: pretty; }
+}
+
+/* Display type. "narrow" packs a headline, "wide" lets one short thing take up the room. */
+@utility narrow { font-family: var(--font-display); font-weight: 800; font-variation-settings: 'wdth' 66; line-height: 0.94; letter-spacing: 0.004em; text-wrap: balance; }
+@utility regular { font-family: var(--font-display); font-weight: 750; font-variation-settings: 'wdth' 88; line-height: 1; }
+@utility wide { font-family: var(--font-display); font-weight: 850; font-variation-settings: 'wdth' 135; line-height: 1; }
+
+/*
+ * A slide is drawn in its own unit, so it looks the same on a phone, on a projector and in a PNG.
+ * The short side decides: 100 units across, and about 56 (landscape) or 178 (portrait) down.
+ */
+@utility stage { container: stage / size; position: relative; overflow: hidden; }
+@utility canvas {
+  position: absolute; inset: 0; overflow: hidden;
+  --u: min(1cqw, 1.7778cqh);
+  --spacing: var(--u);
+  @container stage (aspect-ratio < 1) { --u: min(1cqw, 0.5625cqh); }
+}
+/* In tenths of a unit: fs-44 is 4.4. */
+@utility fs-* { font-size: calc(var(--u) * --value(integer) / 10); }
+@custom-variant tall { @container stage (aspect-ratio < 1) { @slot; } }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0.9rem 1.7rem;
+  border-radius: 1rem; font-family: var(--font-display); font-weight: 800; font-variation-settings: 'wdth' 92; font-size: 1.0625rem; line-height: 1.1;
+  text-decoration: none; transition: scale 0.2s var(--ease-swift), background-color 0.2s;
+  &:hover { scale: 1.03; }
+  &:active { scale: 0.97; }
+  &:disabled { opacity: 0.45; pointer-events: none; }
+}
+@utility link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; font-weight: 650; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
