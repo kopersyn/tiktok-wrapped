@@ -3,6 +3,7 @@ import { PIXELS, download, fileName, recapToZip, slideToPng, type Shape } from '
 import { useStore } from '../state/store'
 import { StorySlide } from '../story/StorySlide'
 import type { Slide } from '../story/buildStory'
+import { Credit } from '../ui/Credit'
 import { Nav, SampleBar } from '../ui/Nav'
 import { PeriodPicker } from '../ui/PeriodPicker'
 import { StillContext } from '../ui/motion'
@@ -91,6 +92,7 @@ export default function Share() {
           })}
         </ul>
       </div>
+      <footer className="px-5 pt-12 sm:px-10"><Credit /></footer>
     </main>
   )
 }

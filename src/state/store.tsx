@@ -21,6 +21,8 @@ interface Store {
   load(dataset: Dataset): void
   loadSample(): Promise<void>
   clear(): Promise<void>
+  /** Set after clearing, and `failed` if the browser kept a saved copy. */
+  cleared: 'done' | 'failed' | null
   saved: boolean
   setSaved(on: boolean): Promise<void>
 }
@@ -32,6 +34,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [dataset, setDataset] = useState<Dataset | null>(null)
   const [ready, setReady] = useState(false)
   const [saved, setSavedState] = useState(false)
+  const [cleared, setCleared] = useState<Store['cleared']>(null)
   const [chosen, setPeriod] = useState<Period | null>(null)
   const [timeZone, setTimeZone] = useState(browserZone)
 
@@ -54,6 +57,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const load = useCallback((next: Dataset) => {
     setDataset(next)
+    setCleared(null)
     setPeriod(null)
     // A new file does not inherit the consent given for the last one.
     setSavedState(false)
@@ -67,8 +71,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setDataset(null)
     setPeriod(null)
     setSavedState(false)
-    await forgetDataset().catch(() => {})
-  }, [])
+    const gone = await forgetDataset().then(() => true, () => false)
+    // A browser that refuses storage has no copy to delete, so only a copy we know of counts as left behind.
+    setCleared(gone || !saved ? 'done' : 'failed')
+  }, [saved])
   const setSaved = useCallback(async (on: boolean) => {
     if (on && dataset) await saveDataset(dataset)
     else await forgetDataset()
@@ -76,8 +82,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [dataset])
 
   const value = useMemo<Store>(
-    () => ({ ready, dataset, years, extent, period, setPeriod, timeZone, setTimeZone, stats, story, load, loadSample, clear, saved, setSaved }),
-    [ready, dataset, years, extent, period, timeZone, stats, story, load, loadSample, clear, saved, setSaved],
+    () => ({ ready, dataset, years, extent, period, setPeriod, timeZone, setTimeZone, stats, story, load, loadSample, clear, cleared, saved, setSaved }),
+    [ready, dataset, years, extent, period, timeZone, stats, story, load, loadSample, clear, cleared, saved, setSaved],
   )
   return <Context value={value}>{children}</Context>
 }

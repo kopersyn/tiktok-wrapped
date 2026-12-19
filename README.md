@@ -12,6 +12,20 @@ npm run build      # type-check and build to dist/, which any static host can se
 npm run fixtures   # writes synthetic exports to fixtures/ for trying the import by hand
 ```
 
+## Privacy
+
+- Files are opened and parsed in the browser. There is no backend, account, analytics, advertising or third-party script.
+- Imported data stays in memory. It's only saved, in this browser's IndexedDB, if the person ticks the box, and **Clear all data** removes both.
+- The built page carries a Content Security Policy that blocks connections to other origins. `tests/privacy.test.ts` fails if code that sends
+  data or loads anything from another site is added.
+- Loading the site is an ordinary web request. GitHub Pages
+  [logs visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
+  for security. Those requests contain nothing from an imported file.
+
+Last audit: 19 December 2026. The production build was served by a server that records whole requests, then used to import a marked test file, save it,
+play every slide, open the statistics, export all images and clear the data. All 33 requests were `GET`s for the site's own files and the icon,
+with no body and no trace of the markers.
+
 ## Deployment
 
 The site is static files on GitHub Pages, with no backend. Every push to `main` runs
@@ -39,4 +53,4 @@ Pages are addressed after a `#` (`/tiktok-wrapped/#/stats`), so reloading or ope
 - [What TikTok exports, and what can be calculated from it](docs/TIKTOK_EXPORT.md)
 - [How the code is organised](docs/ARCHITECTURE.md)
 
-An independent project, not affiliated with TikTok or Spotify.
+Made by [kopersyn](https://github.com/kopersyn). An independent project, not affiliated with TikTok or Spotify.

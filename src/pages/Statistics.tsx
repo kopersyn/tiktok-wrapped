@@ -6,6 +6,7 @@ import { CATEGORY_LABEL, CATEGORY_NOUN, type Category } from '../lib/model/types
 import { computeStats, indexOfMax, type Range, type Stats, type Timeline } from '../lib/stats/compute'
 import { DAY, WEEKDAYS, dayFrom, dayFromIso, isoDay, monthOf, weekdayOf, yearOf } from '../lib/stats/time'
 import { useStore } from '../state/store'
+import { Credit } from '../ui/Credit'
 import { Nav, SampleBar } from '../ui/Nav'
 
 const MAIN = 'var(--color-violet)', PEAK = 'var(--color-flare)'
@@ -74,6 +75,7 @@ export default function Statistics() {
           </>
         )}
       </div>
+      <footer className="px-5 pt-12 sm:px-10"><Credit /></footer>
     </main>
   )
 }
