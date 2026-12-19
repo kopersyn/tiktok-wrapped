@@ -1,6 +1,6 @@
-node_modules
-dist
-fixtures
+/node_modules
+/dist
+/fixtures
 # never commit a real TikTok export
 *.zip
 user_data*.json
