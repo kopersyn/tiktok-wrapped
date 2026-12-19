@@ -28,8 +28,14 @@ const contentSecurityPolicy = (): Plugin => ({
   ],
 })
 
+/** Where the site will live, such as `/tiktok-wrapped/`. Relative paths, the default, work in any folder. */
+const basePath = (value = '') => {
+  const path = value.trim().replace(/^\/+|\/+$/g, '')
+  return path ? `/${path}/` : './'
+}
+
 export default defineConfig({
-  base: './',
+  base: basePath(process.env.BASE_PATH),
   plugins: [react(), tailwind(), contentSecurityPolicy()],
   worker: { format: 'es' },
   test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 30000 },
